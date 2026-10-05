@@ -170,7 +170,7 @@ export default function Configurator() {
       <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_340px]">
         {/* Main panel */}
         <div className="min-w-0 border border-[#eaeaea] bg-white">
-          <div className="border-b border-[#eaeaea] px-4 py-5 sm:px-6">
+          <div className="border-b border-[#eaeaea] px-4 py-5 sm:px-6 print:hidden">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/45">
               Step {step} of 7
             </p>
@@ -239,7 +239,7 @@ export default function Configurator() {
         </div>
 
         {/* Side panel */}
-        <div className="hidden min-w-0 lg:block">
+        <div className="hidden min-w-0 lg:block print:hidden">
           <div className="sticky top-24 space-y-6">
             <WorktopPreview />
             <ProjectSummary onEdit={goTo} />

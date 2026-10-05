@@ -73,9 +73,8 @@ a:focus-visible {
   body {
     font-weight: 400;
   }
-  /* Keep spec cards together on the page where possible */
-  #configurator dl > div,
-  #configurator .border {
+  /* The spec document is a table-based sheet: keep rows intact. */
+  #configurator table tr {
     break-inside: avoid;
   }
 }

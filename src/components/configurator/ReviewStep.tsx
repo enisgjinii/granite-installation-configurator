@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Printer } from "lucide-react";
+import SpecSheet from "./SpecSheet";
 import { getSurface } from "@/data/surfaces";
 import { useConfigurator } from "@/lib/configurator/store";
 import {
@@ -78,6 +79,8 @@ export default function ReviewStep({ onEdit }: { onEdit: (s: number) => void }) 
           <Printer className="h-4 w-4" /> Save specification as PDF
         </button>
       </div>
+      {/* Screen review (hidden when printing) + print-only spec document. */}
+      <div className="print:hidden">
       <div className="border border-black/20 bg-white">
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
           {surface && (
@@ -136,6 +139,8 @@ export default function ReviewStep({ onEdit }: { onEdit: (s: number) => void }) 
           ))}
         </ul>
       </div>
+      </div>
+      <SpecSheet config={config} />
     </div>
   );
 }
