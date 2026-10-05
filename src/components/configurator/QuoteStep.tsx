@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileUp, Loader2, X } from "lucide-react";
 import { useConfigurator } from "@/lib/configurator/store";
 import { cn } from "@/lib/utils";
@@ -15,10 +15,12 @@ export interface QuoteFormState {
   installDate: string;
   projectType: string;
   notes: string;
+  website: string;
 }
 
 const ACCEPT = [".pdf", ".jpg", ".jpeg", ".png"];
 const MAX_SIZE = 10 * 1024 * 1024;
+const DRAFT_KEY = "gi-quote-form-v1";
 
 export default function QuoteStep({
   form,
@@ -43,6 +45,37 @@ export default function QuoteStep({
 }) {
   const { reset } = useConfigurator();
   const [fileError, setFileError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  // Keep the contact draft on this device so a refresh at step 7 loses nothing.
+  // Loaded once (empty first render matches SSR); files can't persist, by design.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) setForm({ ...form, ...JSON.parse(raw) });
+    } catch {
+      /* corrupted draft — start fresh */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    try {
+      // Honeypot field is never part of the saved draft.
+      const draft = { ...form, website: "" };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      /* storage full or unavailable — form still works in memory */
+    }
+  }, [form]);
+  useEffect(() => {
+    if (submitted) {
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [submitted]);
 
   const set = (k: keyof QuoteFormState) => (value: string) =>
     setForm({ ...form, [k]: value });
@@ -76,6 +109,12 @@ export default function QuoteStep({
       next.push(f);
     }
     setFiles(next);
+  }
+
+  function dropFiles(e: React.DragEvent) {
+    e.preventDefault();
+    setDragging(false);
+    pickFiles(e.dataTransfer.files.length ? (e.dataTransfer.files as unknown as FileList) : null);
   }
 
   if (submitted) {
@@ -120,6 +159,16 @@ export default function QuoteStep({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* Honeypot: hidden from humans, traps bots. Must stay empty. */}
+        <input
+          type="text"
+          value={form.website}
+          onChange={(e) => set("website")(e.target.value)}
+          autoComplete="off"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute h-px w-px overflow-hidden opacity-0"
+        />
         {(
           [
             ["firstName", "First name *", "Joe"],
@@ -183,7 +232,20 @@ export default function QuoteStep({
         <p className="mt-0.5 text-[13px] text-black/55">
           A photo of a hand-drawn plan beats perfect numbers. PDF, JPG or PNG, up to five files.
         </p>
-        <label className="mt-3 flex cursor-pointer flex-col items-center justify-center border border-dashed border-black/30 bg-[#f6f6f6] px-4 py-7 text-center transition hover:border-black">
+        <label
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={dropFiles}
+          className={cn(
+            "mt-3 flex cursor-pointer flex-col items-center justify-center border border-dashed px-4 py-7 text-center transition",
+            dragging
+              ? "border-[#be1622] bg-[#be1622]/5"
+              : "border-black/30 bg-[#f6f6f6] hover:border-black"
+          )}
+        >
           <FileUp className="h-5 w-5" />
           <span className="mt-2 text-sm font-bold">
             Drop files here or click to browse
@@ -224,7 +286,7 @@ export default function QuoteStep({
       <button
         onClick={onSubmit}
         disabled={submitting}
-        className="flex w-full items-center justify-center gap-2 bg-[#be1622] px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#a9131e] disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 bg-[#be1622] px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#a9131e] disabled:opacity-60 print:hidden"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
         {submitting ? "Sending it over…" : "Send it over — get my free quote"}

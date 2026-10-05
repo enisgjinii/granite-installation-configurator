@@ -10,6 +10,8 @@ export const customerSchema = z.object({
   installDate: z.string().optional().default(""),
   projectType: z.string().optional().default(""),
   notes: z.string().optional().default(""),
+  // Honeypot field: real users never see it (hidden input). See route.ts.
+  website: z.string().optional().default(""),
 });
 
 export const MAX_FILE_SIZE = 10 * 1024 * 1024;

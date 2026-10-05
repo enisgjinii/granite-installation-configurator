@@ -39,6 +39,7 @@ export default function Configurator() {
     installDate: "",
     projectType: "",
     notes: "",
+    website: "",
   });
   const [files, setFiles] = useState<File[]>([]);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -125,7 +126,7 @@ export default function Configurator() {
       </p>
 
       {/* Step nav */}
-      <ol className="mt-3 grid grid-cols-7 border border-[#eaeaea] bg-white max-md:hidden">
+      <ol className="mt-3 grid grid-cols-7 border border-[#eaeaea] bg-white max-md:hidden print:hidden">
         {STEPS.map((s) => {
           const done = s.id < step;
           const active = s.id === step;
@@ -154,7 +155,7 @@ export default function Configurator() {
           );
         })}
       </ol>
-      <div className="mt-3 bg-white md:hidden">
+      <div className="mt-3 bg-white md:hidden print:hidden">
         <div className="flex items-baseline justify-between">
           <p className="text-xs font-bold uppercase tracking-[0.14em]">
             Step {step} of 7 — {STEPS[step - 1].label}
@@ -209,7 +210,7 @@ export default function Configurator() {
             )}
 
             {!(step === 7 && submitted) && (
-              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#eaeaea] pt-4">
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#eaeaea] pt-4 print:hidden">
                 <button
                   onClick={back}
                   disabled={step === 1}
@@ -247,7 +248,7 @@ export default function Configurator() {
       </div>
 
       {/* Mobile summary */}
-      <div className="mt-6 lg:hidden">
+      <div className="mt-6 lg:hidden print:hidden">
         <WorktopPreview />
         <button
           onClick={() => setShowSummary((v) => !v)}
@@ -265,7 +266,7 @@ export default function Configurator() {
 
       {/* Mobile sticky bar */}
       {!(step === 7 && submitted) && (
-        <div className="sticky bottom-0 z-10 -mx-4 mt-6 border-t border-[#eaeaea] bg-white px-4 py-3 lg:hidden">
+        <div className="sticky bottom-0 z-10 -mx-4 mt-6 border-t border-[#eaeaea] bg-white px-4 py-3 lg:hidden print:hidden">
           <div className="flex gap-2">
             {step > 1 && (
               <button

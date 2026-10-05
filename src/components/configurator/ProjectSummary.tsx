@@ -34,7 +34,7 @@ function Row({
       </div>
       <button
         onClick={() => onEdit(step)}
-        className="shrink-0 px-1 py-1 text-[11px] font-bold uppercase tracking-wide underline underline-offset-4 hover:text-[#be1622]"
+        className="shrink-0 px-1 py-1 text-[11px] font-bold uppercase tracking-wide underline underline-offset-4 hover:text-[#be1622] print:hidden"
       >
         Change
       </button>

@@ -61,3 +61,21 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    font-weight: 400;
+  }
+  /* Keep spec cards together on the page where possible */
+  #configurator dl > div,
+  #configurator .border {
+    break-inside: avoid;
+  }
+}

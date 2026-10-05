@@ -14,7 +14,7 @@ const GOOGLE_REVIEWS =
 
 function Announcement() {
   return (
-    <div className="bg-black text-white">
+    <div className="bg-black text-white print:hidden">
       <a
         href="https://graniteinstallation.co.uk/collections/samples"
         target="_blank"
@@ -29,7 +29,7 @@ function Announcement() {
 
 function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-[#eaeaea] bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-[#eaeaea] bg-white/95 backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <a href="#" className="flex items-center" aria-label="Granite Installation home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +68,7 @@ function Header() {
 function Hero() {
   const { loadExample } = useConfigurator();
   return (
-    <section className="border-b border-[#eaeaea] bg-[#f6f6f6]">
+    <section className="border-b border-[#eaeaea] bg-[#f6f6f6] print:hidden">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-2 lg:items-center lg:py-14">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#be1622]">
@@ -160,7 +160,7 @@ function Trust() {
     },
   ];
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12">
+    <section className="mx-auto max-w-6xl px-4 py-12 print:hidden">
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#be1622]">
         Why we quote each job by hand
       </p>
@@ -182,7 +182,7 @@ function Trust() {
 
 function Footer() {
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-black text-white print:hidden">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/50">Customer care</p>

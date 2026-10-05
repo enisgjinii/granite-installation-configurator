@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Printer } from "lucide-react";
 import { getSurface } from "@/data/surfaces";
 import { useConfigurator } from "@/lib/configurator/store";
 import {
@@ -69,6 +70,14 @@ export default function ReviewStep({ onEdit }: { onEdit: (s: number) => void }) 
 
   return (
     <div>
+      <div className="mb-4 flex justify-end print:hidden">
+        <button
+          onClick={() => window.print()}
+          className="inline-flex items-center gap-1.5 border border-black/25 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition hover:border-black"
+        >
+          <Printer className="h-4 w-4" /> Save specification as PDF
+        </button>
+      </div>
       <div className="border border-black/20 bg-white">
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
           {surface && (
@@ -99,7 +108,7 @@ export default function ReviewStep({ onEdit }: { onEdit: (s: number) => void }) 
               </div>
               <button
                 onClick={() => onEdit(r.step)}
-                className="shrink-0 px-1 py-1 text-xs font-bold uppercase tracking-wide underline underline-offset-4 hover:text-[#be1622]"
+                className="shrink-0 px-1 py-1 text-xs font-bold uppercase tracking-wide underline underline-offset-4 hover:text-[#be1622] print:hidden"
               >
                 Change
               </button>
