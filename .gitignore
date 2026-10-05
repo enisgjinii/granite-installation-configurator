@@ -23,6 +23,10 @@
 # misc
 .DS_Store
 *.pem
+.openchamber/
+
+# vercel
+.vercel
 
 # debug
 npm-debug.log*
